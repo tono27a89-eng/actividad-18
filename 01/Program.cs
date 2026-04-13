@@ -1,15 +1,20 @@
-﻿
+﻿//Crear una clase CuentaBancaria donde el saldo sea privado y en el get solo se pueda mostrar si es mayor a 0; si no,
+//devolver “Saldo no disponible”.
 decimal cantidad;
-Cuentabancaria cuenta = new Cuentabancaria(100);
-Console.WriteLine("Ingrese la cantidad a depositar:");  
-if (decimal.TryParse(Console.ReadLine(), out cantidad))
+Console.WriteLine("ingrese la cantidad del saldo inicial: ");if (decimal.TryParse(Console.ReadLine(), out cantidad))
 {
-    cuenta.Depositar(cantidad);
+    Console.WriteLine("saldo inicial guardado");
+}
+Cuentabancaria cuenta = new Cuentabancaria(cantidad);
+if(cuenta.Saldo > 0)
+{
+    Console.WriteLine($"El saldo actual es: {cuenta.Saldo}");
 }
 else
 {
-    Console.WriteLine("Entrada no válida. Por favor, ingrese un valor valido.");
+    Console.WriteLine("Saldo no disponible");
 }
+
 
 
 class Cuentabancaria
@@ -21,7 +26,7 @@ class Cuentabancaria
     }
     public decimal Saldo 
     {  
-        get{ if (saldo > 0) { return saldo; } else { return 0; } }
+        get { return saldo; } 
     }
     public void Depositar(decimal cantidad)
     {
