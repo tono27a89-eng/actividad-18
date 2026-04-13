@@ -1,18 +1,21 @@
 ﻿//Crear una clase Estudiante con una edad privada y en el get validar que esté entre 0 y 100;
 //si no cumple, devolver un valor por defecto como 0.
 Estudiante estudiante = new Estudiante();
+bool validaredad = false;
+do
+{  
 Console.WriteLine("Ingrese la edad del estudiante: ");
-if (int.TryParse(Console.ReadLine(), out int edad))
+if (int.TryParse(Console.ReadLine(), out int eda))
 {
-    estudiante.Edad = edad;
-    Console.WriteLine($"La edad del estudiante es: {estudiante.Edad}");
+    estudiante.Edad = eda;
+    Console.WriteLine($"La edad del estudiante es: {estudiante.Edad}");validaredad = true;
 }
 else
 {
-    Console.WriteLine("Entrada no válida. La edad se establecerá en 0.");
-    estudiante.Edad = 0;
-    Console.WriteLine($"La edad del estudiante es: {estudiante.Edad}");
+    Console.WriteLine($"Entrada no válida La edad del estudiante es: {estudiante.Edad}");  validaredad = false;
+    }
 }
+while (validaredad != true);
 class Estudiante
 {
     private int edad;
