@@ -19,6 +19,6 @@ class Estudiante
     public int Edad
     {
         get { return (edad >= 0 && edad <= 100) ? edad : 0; }
-        set { if (value >= 0 && value <= 100) { edad = value; } else { edad = 0; } }
+        set { edad = value;}
     }
 }
