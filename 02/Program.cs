@@ -5,7 +5,7 @@ bool validaredad = false;
 do
 {  
 Console.WriteLine("Ingrese la edad del estudiante: ");
-if (int.TryParse(Console.ReadLine(), out int eda))
+if (int.TryParse(Console.ReadLine(), out int eda)&& eda >= 0 && eda <= 100)
 {
     estudiante.Edad = eda;
     Console.WriteLine($"La edad del estudiante es: {estudiante.Edad}");validaredad = true;
